@@ -17,11 +17,11 @@ checker. Read this before relying on its output.
 
 ## Where the mechanics can miss things
 
-- **The scanner is regex-based.** It extracts structure — theorem environments,
-  labels, `\ref`/`\eqref`, `\cite`, draft markers — by pattern matching. It can
-  miss structure hidden behind custom macros, unusual environment definitions,
-  or heavy `\input`/`\include` indirection it does not follow. Treat
-  `structure.json` as a best-effort index, not a complete parse.
+- **The scanner is a best-effort index.** It uses `pylatexenc` to parse each
+  LaTeX file and falls back to a line/regex scan when parsing fails. Draft
+  markers and claim triggers are scanned separately, line by line. Custom
+  macros or unusual environment definitions can still hide structure from
+  `structure.json`.
 - **The final gate only checks mechanical signals.** It looks at build status,
   duplicate labels, unresolved refs/citations, draft-marker count, and the count
   of open blocking issues/manual checks. It does not read prose or evaluate
@@ -31,6 +31,9 @@ checker. Read this before relying on its output.
   the cited source. This will **not** match a paraphrase, a re-typeset formula,
   or text reconstructed from memory — by design, so that findings stay anchored
   to real source locations.
+  For example, a matching quote of “for every natural number, its successor
+  is even” confirms the wording is present. The successor of zero still
+  refutes the claim.
 
 ## What IS reliable
 
